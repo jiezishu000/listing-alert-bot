@@ -1,0 +1,17 @@
+[Unit]
+Description=Crypto Listing Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/listing-monitor
+EnvironmentFile=/opt/listing-monitor/.env
+ExecStart=/usr/bin/python3 /opt/listing-monitor/main.py
+Restart=always
+RestartSec=15
+StandardOutput=append:/var/log/listing-monitor.log
+StandardError=append:/var/log/listing-monitor.err
+
+[Install]
+WantedBy=multi-user.target
